@@ -1,0 +1,67 @@
+/*
+ * LEGACY — Windows 11 desktop styles (pre-redesign).
+ *
+ * These classes were previously defined in app/globals.css and are used by the
+ * retired desktop UI in components/{desktop,windows,taskbar,start-menu,boot,...}.
+ * That UI is no longer routed, but its source is kept recoverable until the new
+ * experience is verified. This file is intentionally NOT imported anywhere.
+ * To revive the desktop, import this file from the route that renders <Desktop />.
+ */
+
+.mica-surface {
+  background: rgba(21, 23, 27, 0.82);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mica-surface-elevated {
+  background: rgba(28, 31, 36, 0.88);
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fluent-glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.fluent-glass-hover:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.accent-glow {
+  box-shadow: 0 0 20px -4px rgba(76, 194, 255, 0.25);
+}
+
+.window-shadow {
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.window-shadow-focused {
+  box-shadow: 0 22px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(76, 194, 255, 0.35);
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.98); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-ambient-slow {
+  animation: ambientDrift 28s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 12s ease-in-out infinite;
+}

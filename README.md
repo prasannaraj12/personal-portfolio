@@ -51,7 +51,7 @@ Unlike traditional dashboard-based portfolios, this project structures informati
 
 ## Featured Projects
 
-1. **TRUST-CV / BLOCK SENTINAL**: Offline air-gapped Computer Vision integrity assurance platform with cryptographic evidence verification (**210 / 210 passing tests**).
+1. **TRUST-CV / BLOCK SENTINEL**: Offline air-gapped Computer Vision integrity assurance platform with cryptographic evidence verification (**210 / 210 passing tests**).
 2. **SATQUERY AI**: Multispectral satellite image visual question answering (VQA) using dual-branch ResNet-18 and attention networks.
 3. **CRAWLNEWS**: Full-stack multi-agent news intelligence and swarm ingestion engine built with Node.js, Express, Playwright, and RSS parsers.
 4. **FAKEO**: AI-powered misinformation detection classifier with XGBoost, spaCy, and Tesseract OCR.

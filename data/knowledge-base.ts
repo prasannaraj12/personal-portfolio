@@ -103,7 +103,7 @@ export const portfolioKnowledgeBase: KnowledgeItem[] = [
 2. LLM FINE-TUNING — QWEN: Supervised Fine-Tuning (SFT) with LoRA/QLoRA and PEFT (Unsloth, TRL, bitsandbytes 4-bit).
 3. CRAWLNEWS: Multi-agent AI news intelligence platform across 31 RSS sources on 15-minute scheduled cycle (Crawl Corp).
 4. RENTYOURMATE: Verified-companion marketplace platform with Flutter, Node.js, PostgreSQL, and KYC/selfie verification.
-5. TRUST-CV / BLOCK SENTINAL: Air-gapped Computer Vision Integrity Assurance Platform (210/210 tests passing).
+5. TRUST-CV / BLOCK SENTINEL: Air-gapped Computer Vision Integrity Assurance Platform (210/210 tests passing).
 6. SATQUERY AI: Multispectral satellite image analysis with visual question answering and image captioning.
 7. FAKEO: Multimodal fake news detection using XGBoost, TF-IDF, OCR and NLP (Standout Winner).
 8. URBANBLOOM AI: Smart irrigation IoT system using ESP32, soil-moisture sensing and Gemini integration.
@@ -335,7 +335,7 @@ export function queryPortfolioKnowledge(userQuery: string): {
 
   if (query.includes("project") || query.includes("built") || query.includes("portfolio")) {
     return {
-      answer: `8 engineering projects:\n\n1. TRUST-CV / BLOCK SENTINAL (Air-gapped CV Integrity, 210/210 tests passing)\n2. SATQUERY AI (Multispectral Satellite VQA & Captioning)\n3. CRAWLNEWS (Multi-Agent News Intelligence Platform)\n4. FAKEO (Multimodal Fake News Detection with XGBoost & OCR)\n5. URBANBLOOM AI (IoT Smart Irrigation with ESP32 & Gemini)\n6. PLAYER RE-IDENTIFICATION (Sports Tracking with YOLOv5 & DeepSORT)\n7. RENTYOURMATE (Trusted Companion Platform with KYC)\n8. CHEST X-RAY AI (DenseNet121 + U-Net + Grad-CAM Explainability)\n\nDouble-click the Projects icon on the desktop to inspect any project in File Explorer.`,
+      answer: `8 engineering projects:\n\n1. TRUST-CV / BLOCK SENTINEL (Air-gapped CV Integrity, 210/210 tests passing)\n2. SATQUERY AI (Multispectral Satellite VQA & Captioning)\n3. CRAWLNEWS (Multi-Agent News Intelligence Platform)\n4. FAKEO (Multimodal Fake News Detection with XGBoost & OCR)\n5. URBANBLOOM AI (IoT Smart Irrigation with ESP32 & Gemini)\n6. PLAYER RE-IDENTIFICATION (Sports Tracking with YOLOv5 & DeepSORT)\n7. RENTYOURMATE (Trusted Companion Platform with KYC)\n8. CHEST X-RAY AI (DenseNet121 + U-Net + Grad-CAM Explainability)\n\nDouble-click the Projects icon on the desktop to inspect any project in File Explorer.`,
       sources: [],
       suggestions: ["Tell me about TRUST-CV", "Tell me about SatQuery AI", "Tell me about CrawlNews"],
     };

@@ -236,7 +236,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "trust-cv",
-    title: "TRUST-CV / BLOCK SENTINAL",
+    title: "TRUST-CV / BLOCK SENTINEL",
     subtitle: "Computer Vision Integrity Assurance Platform",
     category: "Computer Vision",
     badge: "210 / 210 Tests Passing",

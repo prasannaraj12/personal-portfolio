@@ -1,6 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, Geist, Geist_Mono } from "next/font/google";
+import { InlineScript } from "@/components/experience/InlineScript";
+import { introBootScript } from "@/lib/intro-script";
+import { siteConfig } from "@/lib/site";
+import { profileData } from "@/data/profile";
 import "./globals.css";
+
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,17 +24,23 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D10",
+  themeColor: "#07080F",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  viewportFit: "cover",
 };
 
+const description =
+  "Portfolio of Prasanna Raj R, an AI/ML engineer specializing in Generative AI, LLM applications, Agentic AI systems, and fine-tuned open-weight language models.";
+
 export const metadata: Metadata = {
-  title: "Prasanna Raj R — AI / ML Engineer",
-  description:
-    "Portfolio of Prasanna Raj R, an AI/ML engineer specializing in Generative AI, LLM applications, Agentic AI systems, and fine-tuned open-weight language models.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "Prasanna Raj — The Experience | AI / ML Engineer",
+    template: "%s | Prasanna Raj",
+  },
+  description,
   keywords: [
     "Prasanna Raj R",
     "Prasannaraj",
@@ -40,22 +57,22 @@ export const metadata: Metadata = {
     "Sri Sairam College of Engineering",
     "Bengaluru",
   ],
-  authors: [{ name: "Prasanna Raj R" }],
+  authors: [{ name: "Prasanna Raj R", url: siteConfig.url }],
   creator: "Prasanna Raj R",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://prasannaraj.dev",
-    title: "Prasanna Raj R — AI / ML Engineer",
+    url: "/",
+    title: "Prasanna Raj — The Experience",
     description:
-      "Interactive Windows 11 Desktop Portfolio of Prasanna Raj R, an AI/ML Engineer specializing in Generative AI, LLM applications, Agentic AI systems, and fine-tuned open-weight models.",
-    siteName: "Prasanna Raj R Portfolio",
+      "Cinematic portfolio of Prasanna Raj R, an AI/ML Engineer specializing in Generative AI, LLM applications, Agentic AI systems, and fine-tuned open-weight models.",
+    siteName: siteConfig.title,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prasanna Raj R — AI / ML Engineer",
-    description:
-      "Interactive Windows 11 Desktop Portfolio of Prasanna Raj R, an AI/ML Engineer specializing in Generative AI, LLM applications, Agentic AI systems, and fine-tuned open-weight models.",
+    title: "Prasanna Raj — The Experience",
+    description,
   },
   robots: {
     index: true,
@@ -73,6 +90,8 @@ export default function RootLayout({
     "@type": "Person",
     name: "Prasanna Raj R",
     jobTitle: "AI / ML Engineer",
+    url: siteConfig.url,
+    sameAs: [profileData.links.github, profileData.links.linkedin],
     worksFor: {
       "@type": "Organization",
       name: "Crawl Corp India Private Limited",
@@ -96,17 +115,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      // data-intro is set by the inline boot script before hydration.
+      suppressHydrationWarning
+      className={`${bebas.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>
+        <InlineScript html={introBootScript} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#0B0D10] text-[#F5F7FA] overflow-hidden">
-        {children}
-      </body>
+      <body className="min-h-svh bg-abyss text-ivory">{children}</body>
     </html>
   );
 }
