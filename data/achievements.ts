@@ -8,7 +8,7 @@ export const achievementsData: AchievementItem[] = [
     tag: "National Finalist",
     badge: "3x National Finalist",
     description:
-      "Selected as a National Finalist in the prestigious Smart India Hackathon 2024 for engineering high-impact technological solutions addressing complex public domain challenges.",
+      "National Finalist in SIH 2024 for engineering technology solutions to public-sector problem statements.",
   },
   {
     id: "itech-ai-2026",
@@ -17,7 +17,7 @@ export const achievementsData: AchievementItem[] = [
     tag: "AI Innovation",
     badge: "Finalist",
     description:
-      "Finalist in the iTech AI Innovation Hackathon 2026 for building cutting-edge Generative AI and autonomous agentic reasoning pipelines.",
+      "Finalist for building Generative AI and autonomous agentic reasoning pipelines.",
   },
   {
     id: "advaya-2k25",
@@ -26,7 +26,7 @@ export const achievementsData: AchievementItem[] = [
     tag: "National Finalist",
     badge: "3x National Finalist",
     description:
-      "National Finalist showcasing UrbanBloom AI, demonstrating an IoT hardware prototype with ESP32 microcontrollers, moisture sensors, and Google Gemini AI for smart irrigation.",
+      "National Finalist showcasing UrbanBloom AI with ESP32, soil-moisture sensors, and Gemini AI.",
   },
   {
     id: "vihansa-2025",
@@ -35,7 +35,7 @@ export const achievementsData: AchievementItem[] = [
     tag: "National Finalist",
     badge: "3x National Finalist",
     description:
-      "National Finalist in an intensive uninterrupted 24-hour sprint, successfully building and pitching end-to-end working engineering solutions.",
+      "National Finalist in a 24-hour engineering sprint, shipping and pitching a working prototype end-to-end.",
   },
   {
     id: "srit-hackathon",
@@ -44,6 +44,6 @@ export const achievementsData: AchievementItem[] = [
     tag: "Hackathon Winner",
     badge: "Standout Winner",
     description:
-      "Led technical execution with Team Revolutionary to engineer FAKEO, a multimodal fake news detection pipeline combining XGBoost, TF-IDF, spaCy NER, and OCR.",
+      "Led technical execution for FAKEO, a multimodal fake-news detector using XGBoost, TF-IDF, spaCy NER, and OCR.",
   },
 ];

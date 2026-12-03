@@ -9,7 +9,7 @@ export const projectsData: ProjectItem[] = [
     badge: "LangGraph ReAct Agent",
     iconName: "Sparkle",
     overview:
-      "Architected a LangGraph ReAct pipeline with 5 custom LangChain tools (schema reader, SQL executor, chart generator, diagram renderer, insight generator) for autonomous reasoning over any SQLite database, cutting response time from hours to under 2 seconds; validated across 50+ queries. Shipped via FastAPI, React/Vite, and Docker.",
+      "LangGraph ReAct pipeline with 5 custom LangChain tools for autonomous SQLite reasoning, charts, and diagrams in under 2 seconds (50+ queries validated; FastAPI, React/Vite, Docker).",
     problem:
       "Querying and visualizing complex relational database schemas traditionally requires manual SQL formulation, schema hunting, and reporting latency, leading to slow operational turnaround and human query errors.",
     solution:
@@ -36,10 +36,7 @@ export const projectsData: ProjectItem[] = [
       "FastAPI",
       "SQLite",
       "React",
-      "Vite",
       "Docker",
-      "ReAct Agents",
-      "Prompt Engineering",
     ],
     implementation: [
       "Built 5 custom LangChain tools: schema reader, SQL executor, chart generator, diagram renderer, and insight generator.",
@@ -70,7 +67,7 @@ export const projectsData: ProjectItem[] = [
     badge: "Fine-Tuned LLM",
     iconName: "BrainCircuit",
     overview:
-      "Fine-tuned an open-weight Qwen model end-to-end using Supervised Fine-Tuning with LoRA/QLoRA and PEFT (Unsloth, TRL, Hugging Face Transformers); applied bitsandbytes 4-bit quantization and validated outputs before deploying for optimized inference.",
+      "End-to-end QLoRA/PEFT supervised fine-tuning of open-weight Qwen using Unsloth, TRL, and Hugging Face Transformers with bitsandbytes 4-bit quantization.",
     problem:
       "General-purpose foundation models exhibit generic outputs, high memory footprints, and suboptimal task performance on specialized domain tasks when deployed on constrained edge or budget cloud hardware.",
     solution:
@@ -91,15 +88,13 @@ export const projectsData: ProjectItem[] = [
     },
     technologies: [
       "Qwen",
-      "Supervised Fine-Tuning (SFT)",
       "PEFT",
       "LoRA / QLoRA",
       "Unsloth",
-      "Hugging Face Transformers",
+      "Transformers",
       "TRL",
       "bitsandbytes",
       "PyTorch",
-      "Python",
     ],
     implementation: [
       "Fine-tuned open-weight Qwen end-to-end using Unsloth, Hugging Face Transformers, and TRL.",
@@ -130,7 +125,7 @@ export const projectsData: ProjectItem[] = [
     badge: "Multi-Agent System",
     iconName: "Newspaper",
     overview:
-      "Built an AI-agent pipeline for automated news collection, deduplication, event clustering, relevance filtering, fact verification, and LLM-based summarization across 31 RSS sources on a 15-minute scheduled cycle (Crawl Corp).",
+      "Multi-agent pipeline for RSS ingestion, semantic deduplication, fact verification, and LLM summarization across 31 feeds on a 15-minute cycle (Crawl Corp).",
     problem:
       "Information overload, sensationalism, and repetitive syndicated news feeds overwhelm analysts, making real-time verification and unbiased summarization labor-intensive.",
     solution:
@@ -188,7 +183,7 @@ export const projectsData: ProjectItem[] = [
     badge: "Verified Marketplace",
     iconName: "Users",
     overview:
-      "Built a full-stack marketplace (Flutter, Node.js/Express, PostgreSQL, Firebase) with secure booking/payment workflows, KYC/selfie verification, and role-based access (Crawl Corp).",
+      "Full-stack verified marketplace (Flutter, Node.js/Express, PostgreSQL, Firebase) with KYC/selfie verification, bookings, and Razorpay escrow (Crawl Corp).",
     problem:
       "People seeking platonic event companions, travel buddies, or professional networking accompaniment lack safe, verified platforms with strict identity governance, background checks, and structured escrow payments.",
     solution:

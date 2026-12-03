@@ -8,12 +8,10 @@ export const experienceData: ExperienceItem[] = [
     type: "Internship",
     location: "Bengaluru, India",
     description:
-      "Engineering CrawlNews and RentYourMate end-to-end — AI pipeline design, LLM fine-tuning, and full-stack development.",
+      "Building CrawlNews and RentYourMate end-to-end across AI pipelines, LLM fine-tuning, and full-stack APIs.",
     highlights: [
-      "Engineering CrawlNews and RentYourMate end-to-end spanning AI pipeline design, LLM fine-tuning, and full-stack development.",
-      "Architected CrawlNews: an AI-agent pipeline for automated news collection, deduplication, event clustering, relevance filtering, fact verification, and LLM-based summarization across 31 RSS sources on a 15-minute scheduled cycle.",
-      "Built RentYourMate: full-stack verified marketplace platform (Flutter, Node.js/Express, PostgreSQL, Firebase) with secure booking/payment workflows, KYC/selfie verification, and role-based access.",
-      "Designed autonomous reasoning workflows, supervised fine-tuning of open-weight LLMs, and high-performance backend APIs.",
+      "Architected CrawlNews: a 6-agent pipeline for RSS ingestion, deduplication, fact verification, and LLM summarization across 31 feeds on a 15-minute cycle.",
+      "Built RentYourMate: a verified marketplace (Flutter, Node.js/Express, PostgreSQL, Firebase) with KYC/selfie verification, bookings, and escrow payments.",
     ],
     technologies: [
       "Python",
@@ -21,11 +19,8 @@ export const experienceData: ExperienceItem[] = [
       "LangGraph",
       "FastAPI",
       "Node.js",
-      "Express",
       "Flutter",
       "PostgreSQL",
-      "SQLite",
-      "Firebase",
       "Docker",
     ],
   },
@@ -36,18 +31,16 @@ export const experienceData: ExperienceItem[] = [
     type: "Internship",
     location: "Bengaluru, India",
     description:
-      "Built data-cleaning and visualization pipelines (Python, Pandas, Matplotlib), cutting preprocessing time 40% for recurring reporting cycles.",
+      "Automated data-cleaning and visualization pipelines in Python, cutting preprocessing turnaround by 40%.",
     highlights: [
-      "Built automated data-cleaning and transformation pipelines using Python and Pandas.",
-      "Engineered recurring visualization and reporting pipelines with Matplotlib, cutting preprocessing turnaround time 40%.",
-      "Standardized data quality checks and automated preprocessing schemas for high-frequency reporting cycles.",
+      "Built automated cleaning, quality-check, and transformation pipelines using Python and Pandas.",
+      "Engineered recurring Matplotlib reporting workflows, reducing preprocessing time by 40%.",
     ],
     technologies: [
       "Python",
       "Pandas",
       "Matplotlib",
       "Data Cleaning",
-      "Data Visualization",
       "ETL Pipelines",
     ],
   },
@@ -58,18 +51,16 @@ export const experienceData: ExperienceItem[] = [
     type: "Internship",
     location: "India",
     description:
-      "Contributed data-driven research to sustainability-focused technology initiatives serving 1M+ beneficiaries.",
+      "Conducted data-driven sustainability research and impact modeling for initiatives serving 1M+ beneficiaries.",
     highlights: [
-      "Contributed data-driven research to sustainability-focused technology initiatives.",
-      "Conducted analytical modeling on environmental impact datasets serving 1M+ beneficiaries across communities.",
-      "Synthesized quantitative research findings into actionable executive summaries and policy reports.",
+      "Modeled environmental impact datasets across initiatives reaching 1M+ beneficiaries.",
+      "Synthesized quantitative findings into concise executive summaries and policy reports.",
     ],
     technologies: [
-      "Data Analysis",
-      "Quantitative Research",
       "Python",
+      "Data Analysis",
       "Data Modeling",
-      "Sustainability Metrics",
+      "Quantitative Research",
     ],
   },
 ];

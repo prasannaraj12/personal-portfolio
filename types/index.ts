@@ -8,7 +8,7 @@ export interface WindowState {
   zIndex: number;
   position?: { x: number; y: number };
   size?: { width: number; height: number };
-  customData?: any;
+  customData?: unknown;
 }
 
 export type WindowId =

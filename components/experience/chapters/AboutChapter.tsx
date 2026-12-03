@@ -61,7 +61,7 @@ export function AboutChapter() {
     { k: "CGPA", v: profileData.cgpa },
     {
       k: "In this portfolio",
-      v: `${counts.projects} projects · ${counts.roles} roles · ${counts.certifications} certifications · ${counts.achievements} hackathon results`,
+      v: `${counts.projects} projects · ${counts.roles} roles · ${counts.certifications} certs · ${counts.achievements} hackathons`,
     },
   ];
 
