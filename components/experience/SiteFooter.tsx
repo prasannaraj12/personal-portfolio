@@ -3,7 +3,7 @@ import { PRMonogram } from "./brand/PRMonogram";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ivory/10 bg-abyss">
+    <footer className="site-footer border-t border-ivory/10">
       <div className="mx-auto flex max-w-[var(--container)] flex-col gap-6 px-[var(--gutter)] py-10 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <PRMonogram className="size-8" title={null} idPrefix="ftr" />

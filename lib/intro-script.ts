@@ -23,9 +23,15 @@ export const INTRO_REDUCED_MS = 1800;
 function introBoot(key: string, fullMs: number, reducedMs: number) {
   const root = document.documentElement;
   let state = "playing";
+  // Quick Read (remembered, or ?mode=quick in a shared link) skips the film entirely.
+  try {
+    const m = /[?&]mode=(quick|cinema)\b/.exec(location.search);
+    if (m) localStorage.setItem("pr-experience:mode", m[1]);
+    if (localStorage.getItem("pr-experience:mode") === "quick") root.setAttribute("data-mode", "quick");
+  } catch {}
   try {
     if (/[?&]intro=replay\b/.test(location.search)) localStorage.removeItem(key);
-    else if (localStorage.getItem(key) === "1") state = "seen";
+    else if (localStorage.getItem(key) === "1" || root.getAttribute("data-mode") === "quick") state = "seen";
   } catch {
     // Storage blocked (privacy mode): play the intro, it just won't be remembered.
   }

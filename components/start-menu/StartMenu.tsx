@@ -88,7 +88,7 @@ export function StartMenu({
   const recommendedItems = [
     {
       id: "project-trust-cv",
-      title: "TRUST-CV (Block Sentinal)",
+      title: "TRUST-CV (BLOCK SENTINEL)",
       desc: "210/210 Tests Verified • 2h ago",
       icon: <Win11FolderIcon className="w-6 h-6" />,
       action: () => onOpenApp("project-trust-cv"),

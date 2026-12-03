@@ -61,7 +61,7 @@ export function AudioToggle({ className = "" }: { className?: string }) {
         ))}
       </span>
       <span className="sr-only">Ambient sound</span>
-      <span aria-hidden>{playing ? "Sound on" : "Sound off"}</span>
+      <span aria-hidden className="hidden sm:inline">{playing ? "Sound on" : "Sound off"}</span>
     </button>
   );
 }

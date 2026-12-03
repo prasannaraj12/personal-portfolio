@@ -31,7 +31,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative md:hidden">
+    <div ref={rootRef} className="relative xl:hidden">
       <button
         ref={buttonRef}
         type="button"

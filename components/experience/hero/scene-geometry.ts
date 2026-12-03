@@ -2,7 +2,12 @@
  * Deterministic geometry for the twilight hero scene. Runs on the server only;
  * the output is static SVG path data (seeded RNG → identical every render).
  * Scene space: 1600 × 900, horizon at y = 600.
+ *
+ * The 3D world (components/world) reuses SCENE, seeded() and downtown() so both
+ * renderings share one city layout.
  */
+
+import { seeded } from "@/lib/seeded";
 
 export const SCENE = {
   w: 1600,
@@ -11,18 +16,6 @@ export const SCENE = {
   sun: { cx: 1100, cy: 600, r: 250 },
 } as const;
 
-/** mulberry32 — tiny seeded PRNG. */
-function seeded(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const rect = (x: number, y: number, w: number, h: number) => `M${r1(x)} ${r1(y)}h${r1(w)}v${r1(h)}h${r1(-w)}z`;
 
@@ -30,7 +23,7 @@ const rect = (x: number, y: number, w: number, h: number) => `M${r1(x)} ${r1(y)}
  * Downtown density: a tall cluster to the right of the sun, a smaller one to its
  * left, and a low "sightline" directly in front of the sun so it stays visible.
  */
-const downtown = (x: number) => {
+export const downtown = (x: number) => {
   const right = Math.exp(-(((x - 1440) / 170) ** 2));
   const left = 0.55 * Math.exp(-(((x - 760) / 150) ** 2));
   const sightline = 1 - 0.85 * Math.exp(-(((x - SCENE.sun.cx) / 230) ** 2));

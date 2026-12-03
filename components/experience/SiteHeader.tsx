@@ -3,10 +3,13 @@ import { PRMonogram } from "./brand/PRMonogram";
 import { AudioToggle } from "./audio/AudioToggle";
 import { MobileNav } from "./nav/MobileNav";
 import { navLinks } from "./nav/nav-links";
+import { QuickReadToggle } from "./quick/QuickReadToggle";
+import { HeaderScrollState } from "./nav/HeaderScrollState";
 
 export function SiteHeader() {
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50">
+      <HeaderScrollState />
       <div
         style={{ "--reveal-order": 7 } as CSSProperties}
         className="reveal mx-auto flex h-[var(--header-h)] max-w-[var(--container)] items-center justify-between gap-4 px-[var(--gutter)]"
@@ -19,7 +22,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -36,7 +39,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="hdr-controls flex items-center gap-2">
+          <QuickReadToggle />
           <AudioToggle />
           <MobileNav links={navLinks} />
         </div>

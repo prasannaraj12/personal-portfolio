@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local recovery snapshots of earlier versions — not part of the app.
+    "Claude outputs/**",
+    "m2-rooftop-files/**",
   ]),
 ]);
 

@@ -26,7 +26,7 @@ export const portfolioKnowledgeBase: KnowledgeItem[] = [
     category: "contact",
     title: "Contact Information & Social Links",
     keywords: ["contact", "email", "reach", "hire", "message", "linkedin", "github", "connect", "where is he based", "location"],
-    content: `Prasannaraj is based in ${profileData.location}. You can connect with him via GitHub (${profileData.links.github}), LinkedIn (${profileData.links.linkedin}), or email at ${profileData.links.email}. You can also use the interactive Contact app on this desktop.`,
+    content: `Prasannaraj is based in ${profileData.location}. You can connect with him via GitHub (${profileData.links.github}), LinkedIn (${profileData.links.linkedin}), or email at ${profileData.links.email}. You can also reach him from the Contact chapter at the end of this site.`,
     sourceLabel: "CONTACT",
   },
   {
@@ -205,7 +205,7 @@ export function queryPortfolioKnowledge(userQuery: string): {
     };
   }
 
-  if (query.includes("trust-cv") || query.includes("trust cv") || query.includes("block sentinal")) {
+  if (query.includes("trust-cv") || query.includes("trust cv") || /block\s*sentin[ae]l/.test(query)) {
     const p = projectsData.find((proj) => proj.id === "trust-cv")!;
     return {
       answer: `${p.title}\n\n${p.overview}\n\n• Core Problem: ${p.problem}\n• Key Achievement: 210 / 210 deterministic unit and integration tests passing.\n• Tech Stack: ${p.technologies.join(", ")}.\n• Architecture: ${p.architecture.flow.join(" -> ")}.`,
@@ -327,7 +327,7 @@ export function queryPortfolioKnowledge(userQuery: string): {
 
   if (query.includes("resume") || query.includes("cv")) {
     return {
-      answer: `Prasannaraj's resume is available right on this desktop. Double-click the Resume icon to read his professional summary, technical experience, projects, skills, and certifications.`,
+      answer: `Prasannaraj's résumé can be downloaded from the header, the home page and the Contact chapter. It covers his professional summary, technical experience, projects, skills, and certifications.`,
       sources: [],
       suggestions: ["Who is Prasannaraj?", "Show projects", "Contact Prasannaraj"],
     };
@@ -335,7 +335,7 @@ export function queryPortfolioKnowledge(userQuery: string): {
 
   if (query.includes("project") || query.includes("built") || query.includes("portfolio")) {
     return {
-      answer: `8 engineering projects:\n\n1. TRUST-CV / BLOCK SENTINEL (Air-gapped CV Integrity, 210/210 tests passing)\n2. SATQUERY AI (Multispectral Satellite VQA & Captioning)\n3. CRAWLNEWS (Multi-Agent News Intelligence Platform)\n4. FAKEO (Multimodal Fake News Detection with XGBoost & OCR)\n5. URBANBLOOM AI (IoT Smart Irrigation with ESP32 & Gemini)\n6. PLAYER RE-IDENTIFICATION (Sports Tracking with YOLOv5 & DeepSORT)\n7. RENTYOURMATE (Trusted Companion Platform with KYC)\n8. CHEST X-RAY AI (DenseNet121 + U-Net + Grad-CAM Explainability)\n\nDouble-click the Projects icon on the desktop to inspect any project in File Explorer.`,
+      answer: `${projectsData.length} engineering projects:\n\n${projectsData.map((p, i) => `${i + 1}. ${p.title} (${p.subtitle})`).join("\n")}\n\nOpen any of them from the Projects chapter for the full case study.`,
       sources: [],
       suggestions: ["Tell me about TRUST-CV", "Tell me about SatQuery AI", "Tell me about CrawlNews"],
     };

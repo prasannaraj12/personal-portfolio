@@ -30,7 +30,13 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
-  category: "Computer Vision" | "Generative AI / Agents" | "Machine Learning / NLP" | "IoT & Hardware" | "Full-Stack AI";
+  category:
+    | "Computer Vision"
+    | "Generative AI / Agents"
+    | "Machine Learning / NLP"
+    | "IoT & Hardware"
+    | "Full-Stack AI"
+    | "AI & Cybersecurity";
   badge?: string;
   overview: string;
   problem: string;

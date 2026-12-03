@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { InlineScript } from "@/components/experience/InlineScript";
 import { introBootScript } from "@/lib/intro-script";
 import { siteConfig } from "@/lib/site";
@@ -16,6 +16,15 @@ const bebas = Bebas_Neue({
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+/** The chapter voice — used sparingly: chapter titles and editorial emphasis only. */
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -60,6 +69,17 @@ export const metadata: Metadata = {
   authors: [{ name: "Prasanna Raj R", url: siteConfig.url }],
   creator: "Prasanna Raj R",
   alternates: { canonical: "/" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -117,7 +137,7 @@ export default function RootLayout({
       lang="en"
       // data-intro is set by the inline boot script before hydration.
       suppressHydrationWarning
-      className={`${bebas.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${bebas.variable} ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
     >
       <head>
         <InlineScript html={introBootScript} />
@@ -126,7 +146,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
-      <body className="min-h-svh bg-abyss text-ivory">{children}</body>
+      <body className="min-h-svh text-ivory">{children}</body>
     </html>
   );
 }

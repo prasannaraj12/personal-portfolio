@@ -37,7 +37,7 @@ export function AILabWindow() {
       title: "Computer Vision & Biometrics",
       icon: EyeRegular,
       focus: "Multi-modal face liveness and anti-spoofing verification",
-      system: "TRUST-CV / Block Sentinal",
+      system: "TRUST-CV / BLOCK SENTINEL",
     },
     {
       id: "rag",

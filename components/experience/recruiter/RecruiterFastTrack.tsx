@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { BriefcaseBusiness, X } from "lucide-react";
 import { buttonStyles, type ButtonVariant } from "../ui/Button";
 
@@ -21,6 +21,17 @@ interface RecruiterFastTrackProps {
  */
 export function RecruiterFastTrack({ heading, children, actions, variant = "secondary", label = "Recruiter Fast-Track" }: RecruiterFastTrackProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Other parts of the page (About, menus) open the same briefing with a
+  // window "recruiter:open" event, so the fast-track is reachable from anywhere.
+  useEffect(() => {
+    const open = () => {
+      const d = dialogRef.current;
+      if (d && !d.open) d.showModal();
+    };
+    window.addEventListener("recruiter:open", open);
+    return () => window.removeEventListener("recruiter:open", open);
+  }, []);
 
   return (
     <>

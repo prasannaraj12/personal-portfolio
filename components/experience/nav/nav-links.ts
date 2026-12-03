@@ -6,9 +6,13 @@ export interface NavLink {
   external?: boolean;
 }
 
-/** Header quick links. Every in-page target exists on the home page. */
+/** Header quick links. Every in-page target is a chapter on the home page. */
 export const navLinks: NavLink[] = [
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Resume", href: siteConfig.resume.href, external: true },
+  { label: "Recognition", href: "#harbor" },
+  { label: "Contact", href: "#contact" },
+  { label: "Résumé", href: siteConfig.resume.href, external: true },
 ];
