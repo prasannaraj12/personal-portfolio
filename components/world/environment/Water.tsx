@@ -90,7 +90,11 @@ function ReflectiveWater({ resolution }: { resolution: number }) {
       textureWidth: 512,
       textureHeight: 512,
       clipBias: 0.002,
-      multisample: 0,
+      // Anti-aliased reflection: the target is a fraction of the canvas size, so
+      // without MSAA thin, bright features (quay lamps, poles, window panes)
+      // snap between its coarse texels as the camera drifts and the reflection
+      // crawls. Planar tiers are WebGL2-only, so multisampling is available.
+      multisample: 4,
       shader: {
         name: "HorizonWater",
         uniforms: {
@@ -161,10 +165,13 @@ function ReflectiveWater({ resolution }: { resolution: number }) {
             vec4 uv = vRefl;
             uv.xy += vec2(grad.x, grad.y * 0.35) * amp * uv.w;
 
-            // vertical smear: lights stretch into soft streaks down the water
+            // vertical smear: lights stretch into soft streaks down the water.
+            // The tap offset is dithered per pixel to hide banding between taps,
+            // but the dither is fixed in time: re-rolling it every frame made the
+            // bright reflected lights (the quay lamps) boil and vibrate.
             vec3 refl = vec3(0.0);
             float wsum = 0.0;
-            float jitter = hash12(gl_FragCoord.xy + fract(uTime) * 37.0);
+            float jitter = hash12(gl_FragCoord.xy);
             float stepY = (0.0016 + 0.006 * t) * uv.w;
             for (int k = 0; k < 8; k++) {
               if (float(k) >= uTaps) break; // fewer smear taps at lower budget steps

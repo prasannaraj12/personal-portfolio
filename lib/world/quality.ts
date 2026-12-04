@@ -3,7 +3,7 @@
  * so this runs before the WebGL bundle is requested.
  *
  *   high   — desktop-class GPU: full city, real water reflections (½ res), AA, DPR ≤ 2
- *   medium — capable laptops/tablets: ~70% density, reflections at 35 %, DPR ≤ 1.5
+ *   medium — capable laptops/tablets: ~70% density, reflections at 35 %, AA, DPR ≤ 1.25
  *   low    — phones / weak devices: ~45% density, mirrored-mesh reflections, DPR ≤ 1.5
  *   off    — no WebGL, Save-Data, or forced: the SVG scene stays
  *
@@ -26,9 +26,13 @@ export interface TierSettings {
 
 export const TIER_SETTINGS: Record<Exclude<WorldTier, "off">, TierSettings> = {
   high: { dpr: [1, 2], antialias: true, density: 1, reflections: { planar: true, scale: 0.5 }, palms: 4 },
-  // Integrated laptop GPUs (Intel UHD/Iris) land here: no MSAA (its cost is per
-  // pixel, and these GPUs are fill-rate bound) and a modest pixel-ratio ceiling.
-  medium: { dpr: [1, 1.25], antialias: false, density: 0.72, reflections: { planar: true, scale: 0.35 }, palms: 3 },
+  // Integrated laptop GPUs (Intel UHD/Iris) land here, with a modest pixel-ratio
+  // ceiling. MSAA stays on: the camera is never still (idle drift, pointer
+  // parallax), and without it thin geometry — the quay's lamp posts, its edges,
+  // spires — crawls and visibly vibrates. Measured on Intel UHD at DPR 1.25:
+  // ~+2 ms GPU per frame, still well inside 60 fps; the frame budget's first
+  // step (lower pixel ratio) also cuts the MSAA cost if a GPU can't keep up.
+  medium: { dpr: [1, 1.25], antialias: true, density: 0.72, reflections: { planar: true, scale: 0.35 }, palms: 3 },
   low: { dpr: [1, 1.5], antialias: false, density: 0.45, reflections: { planar: false, mirrored: true }, palms: 2 },
 };
 

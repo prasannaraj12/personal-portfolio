@@ -35,7 +35,12 @@ export interface SkylineLook {
 
 function makeMaterial(look: SkylineLook, mirror: boolean) {
   return new ShaderMaterial({
-    ...(mirror ? { side: DoubleSide } : {}),
+    // The mirrored copy shares exact planes with real geometry: its top face is
+    // the water plane (y = 0) and, below the waterline, its faces coincide with
+    // the building's own (bodies reach down to y = −2). Push it back in depth so
+    // it always loses those ties — otherwise the waterline z-fights and
+    // shimmers whenever the camera moves.
+    ...(mirror ? { side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 } : {}),
     uniforms: {
       uTime: sharedUniforms.uTime,
       uDusk: sharedUniforms.uDusk,

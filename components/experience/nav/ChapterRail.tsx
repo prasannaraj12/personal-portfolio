@@ -1,8 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { CHAPTERS } from "@/lib/chapters";
 import { chapterAt } from "@/lib/world/clock";
+
+/**
+ * The active-location beacon: a cyan core, a thin outline, two staggered pulse
+ * rings, a soft breathing glow and a short lit trail into the progress line.
+ * Pure CSS (transform/opacity only). It is placed at the active chapter through
+ * the --active / --last custom properties, so changing chapter is a single
+ * style update; the move itself is a CSS transition.
+ */
+function Beacon({ className }: { className: string }) {
+  return (
+    <span aria-hidden className={className}>
+      <span className="bc-trail" />
+      <span className="bc-glow" />
+      <span className="bc-ring" />
+      <span className="bc-ring bc-ring-2" />
+      <span className="bc-outline" />
+      <span className="bc-core" />
+    </span>
+  );
+}
+
+const beaconVars = (active: number, last: number) => ({ "--active": active, "--last": last }) as CSSProperties;
 
 function useActiveChapter() {
   const [active, setActive] = useState(0);
@@ -44,7 +66,7 @@ export function ChapterRail() {
   const { time, place } = useClock();
   const last = CHAPTERS.length - 1;
   return (
-    <nav aria-label="Chapters" className="night-rail" data-world-vars>
+    <nav aria-label="Chapters" className="night-rail" data-world-vars style={beaconVars(active, last)}>
       <p className="nr-clock" aria-hidden>
         <span className="nr-time">{time}</span>
         <span className="nr-place">{place}</span>
@@ -55,6 +77,7 @@ export function ChapterRail() {
           <span className="nr-sun" />
           <span className="nr-moon" />
         </span>
+        <Beacon className="nr-beacon" />
         <ol>
           {CHAPTERS.map((c, i) => (
             <li key={c.id} style={{ top: `${(i / last) * 100}%` }}>
@@ -85,8 +108,9 @@ export function MobileChapterBar() {
   const c = CHAPTERS[active];
   return (
     <>
-      <div aria-hidden className="night-top" data-world-vars>
+      <div aria-hidden className="night-top" data-world-vars style={beaconVars(active, CHAPTERS.length - 1)}>
         <span />
+        <Beacon className="nt-beacon" />
       </div>
       <div className="mobile-bar">
         <button type="button" className="mb-chapter" aria-expanded={open} aria-controls="mb-sheet" onClick={() => setOpen((v) => !v)}>

@@ -3931,6 +3931,10 @@ html[data-intro="playing"] .night-rail {
   font-size: 0.74rem;
   line-height: 1.25;
   color: var(--color-mist);
+  /* Two-line places ("The Signal District") must not change the clock's height:
+     the rail is centred vertically, so the whole track (and the location
+     beacon on it) would jump by half a line between chapters. */
+  min-height: 2.5em;
 }
 .nr-track {
   position: relative;
@@ -4010,24 +4014,172 @@ html[data-intro="playing"] .night-rail {
   background: #ffb347;
   box-shadow: 0 0 6px rgb(255 179 71 / 0.55);
 }
+/* The active stop is drawn by the location beacon: its own dot keeps its place
+   (and its click target) but steps out of sight. */
 .nr-track a[aria-current="true"] .nr-dot {
-  transform: scale(1.3);
-  border-color: #38e8ff;
-  background: #f8f7f4;
-  box-shadow: 0 0 0 3px rgb(56 232 255 / 0.2), 0 0 10px rgb(56 232 255 / 0.65);
-  animation: nr-route-pulse 2.8s ease-in-out infinite;
+  opacity: 0;
 }
-@keyframes nr-route-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 3px rgb(56 232 255 / 0.18), 0 0 9px rgb(56 232 255 / 0.55);
+
+/* ---- Active location beacon (desktop rail + the phone's top line) ----
+   Core, outline, two staggered pulse rings, a breathing glow and a short lit
+   trail. Everything animates with transform/opacity only (compositor), the
+   glow is a gradient rather than a filter, and the beacon never takes part in
+   layout. --active / --last come from ChapterRail. */
+.nr-beacon,
+.nt-beacon {
+  --bc-core: #42e8ff;
+  --bc-ring: #20cfff;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-cinematic);
+  will-change: transform;
+}
+/* Desktop: a zero-width column as tall as the track, slid down by the active
+   stop's share of the track (translate % = its own height = the track's). */
+.nr-beacon {
+  top: 0;
+  bottom: 0;
+  /* centred on the stop's dot, which sits 0.3rem left of the line's centre
+     (.nr-track a: left −0.9rem + padding 0.6rem; the dot is centred on that) */
+  left: calc(50% - 0.3rem);
+  width: 0;
+  transform: translateY(calc(var(--active, 0) / var(--last, 6) * 100%));
+}
+.nr-beacon > span,
+.nt-beacon > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+}
+.bc-core {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: radial-gradient(circle, #e8fdff 0 28%, var(--bc-core) 58%);
+  box-shadow: 0 0 6px rgb(66 232 255 / 0.9);
+}
+.bc-outline {
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  border: 1px solid rgb(32 207 255 / 0.85);
+}
+.bc-ring {
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  border: 1px solid var(--bc-ring);
+  opacity: 0;
+  animation: bc-pulse 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.bc-ring-2 {
+  animation-delay: 1.4s;
+}
+@keyframes bc-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(var(--bc-ring-scale, 2.7));
+    opacity: 0;
+  }
+}
+.bc-glow {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  background: radial-gradient(circle, rgb(66 232 255 / 0.42) 0%, rgb(32 207 255 / 0.16) 38%, rgb(32 207 255 / 0) 70%);
+  animation: bc-breathe 3.6s ease-in-out infinite;
+}
+@keyframes bc-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.72;
   }
   50% {
-    box-shadow: 0 0 0 5px rgb(56 232 255 / 0.32), 0 0 13px rgb(56 232 255 / 0.8);
+    transform: scale(1.04);
+    opacity: 1;
   }
 }
+/* The lit stretch of the progress line leading into the beacon (hidden at the
+   first stop, where there is no line above it). */
+.nr-beacon > .bc-trail {
+  width: 2px;
+  height: 2.75rem;
+  margin: -2.75rem 0 0 calc(0.3rem - 1px); /* back on the line itself */
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(66 232 255 / 0) 0%, rgb(66 232 255 / 0.85) 100%);
+  opacity: min(1, var(--active, 0));
+}
+/* The sun/moon progress marker gives way to the beacon where they meet (at
+   rest on a chapter) and shows only while travelling between stops. */
+.nr-marker {
+  opacity: clamp(0, calc((max(var(--j, 0) - var(--active, 0), var(--active, 0) - var(--j, 0)) - 0.12) * 4), 1);
+}
+
+/* Phones and tablets: a smaller beacon riding the progress line at the top. */
+.night-top > .nt-beacon {
+  display: block;
+  top: 50%;
+  left: 9px;
+  right: 9px;
+  width: auto;
+  height: 0;
+  background: none;
+  transform: translateX(calc(var(--active, 0) / var(--last, 6) * 100%));
+}
+/* Compact: the header's controls start 8.5px below the line's centre, so the
+   whole beacon (glow and fully expanded rings included) stays within ~7.3px of
+   it and never reaches the logo, Quick Read, sound or menu buttons. */
+.nt-beacon {
+  --bc-ring-scale: 1.6;
+}
+.nt-beacon > .bc-core {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  box-shadow: 0 0 3px rgb(66 232 255 / 0.9);
+}
+.nt-beacon > .bc-outline,
+.nt-beacon > .bc-ring {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+}
+.nt-beacon > .bc-glow {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+}
+.nt-beacon > .bc-trail {
+  width: 1.9rem;
+  height: 3px;
+  margin: -1.5px 0 0 -1.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(66 232 255 / 0) 0%, rgb(66 232 255 / 0.85) 100%);
+  opacity: min(1, var(--active, 0));
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nr-track a[aria-current="true"] .nr-dot {
+  .nr-beacon,
+  .nt-beacon {
+    transition: none;
+  }
+  .bc-ring,
+  .bc-glow {
     animation: none;
+  }
+  /* one still ring stands in for the pulse */
+  .bc-ring {
+    opacity: 0.35;
+    transform: scale(1.6);
+  }
+  .bc-ring-2 {
+    display: none;
   }
 }
 .nr-label {
