@@ -1,6 +1,6 @@
 # Unit PR-12: the 3D desk
 
-A static page, no build step. three.js and GSAP load from a CDN. On the site it lives at `/desk`.
+A static page, no build step. three.js and GSAP load from a CDN. It is the site's home page: `next.config.ts` rewrites `/` to `public/desk/index.html`. The previous portfolio is on the `old-portfolio` branch.
 
 | To change | Edit |
 |---|---|
@@ -12,7 +12,7 @@ A static page, no build step. three.js and GSAP load from a CDN. On the site it 
 | Clicks, camera, layout on wide and tall screens | `js/main.js` |
 | The first-visit tour | `js/guide.js` |
 
-Run it with `npm run dev`, then open http://localhost:3000/desk.
+Run it with `npm run dev`, then open http://localhost:3000.
 
 The project demos use made-up data to show each idea. They are not the real systems.
 
