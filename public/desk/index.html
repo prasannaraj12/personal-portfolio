@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit PR-12, Prasanna Raj R</title>
+<meta name="description" content="A 3D desk you can poke around: seven AI projects, a case file, a robot ID card and too many stickers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bangers&family=Covered+By+Your+Grace&family=DM+Serif+Display&family=Familjen+Grotesk:wght@600&family=Instrument+Sans:wght@400..700&family=Instrument+Serif&family=Nanum+Pen+Script&family=Saira+Stencil+One&family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/projects.css">
+</head>
+<body>
+<h1 class="sr" id="title">Prasanna Raj R, AI / ML Engineer. Interactive desk portfolio.</h1>
+<div id="load">
+  <div class="can" aria-hidden="true"><div class="in"><div class="cola"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <svg class="tin" viewBox="0 0 160 264"><rect x="64" y="2" width="38" height="9" rx="4.5" fill="#f7b90c"/><rect x="28" y="10" width="104" height="12" rx="6" fill="#dfe1e4"/><rect x="34" y="246" width="92" height="9" rx="4" fill="#a9adb3"/><path d="M36 22H124L143 48Q147 54 147 62V222Q147 229 142 234L131 246H29L18 234Q13 229 13 222V62Q13 54 17 48Z" fill="none" stroke="#c9ccd0" stroke-width="6" stroke-linejoin="round"/><path d="M15 60H145M15 224H145" stroke="#c9ccd0" stroke-width="2.5" opacity=".6"/><path d="M29 72V206" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".22"/></svg>
+    <svg class="bot" viewBox="0 0 120 116"><path d="M68 28V16l14-8" stroke="#17150f" stroke-width="5" fill="none"/><circle cx="85" cy="9" r="7" fill="#e8402a"/><rect x="2" y="52" width="16" height="30" rx="5" fill="#f7b90c"/><rect x="102" y="52" width="16" height="30" rx="5" fill="#f7b90c"/><rect x="12" y="26" width="96" height="84" rx="20" fill="#f3efe4"/><rect x="23" y="44" width="74" height="34" rx="17" fill="#17150f"/><g class="eye"><circle cx="44" cy="61" r="8.5"/><circle cx="77" cy="61" r="10"/></g><path d="M47 93q14 8 27 0" stroke="#17150f" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+  <b id="loadpct" aria-hidden="true">0%</b><p id="loadmsg" role="status">Opening a cold one</p>
+  <script>setTimeout(function(){document.querySelector('.cola').style.transform='translateY(72%)'},60);function loadFail(){document.getElementById('loadmsg').textContent='The can is stuck. Please reload the page.'}</script>
+</div>
+<main>
+  <div id="stage"></div>
+  <div id="css3d"></div>
+  <div class="vig"></div>
+  <nav class="sr" aria-label="Desk objects">
+    <button data-go="laptop">Open the laptop: projects</button><button data-go="folder">Open the case file: about and experience</button><button data-go="badge">Look at the ID card</button><button data-go="phone">Pick up the phone: links</button><button data-go="tools">Read the skills list</button>
+  </nav>
+  <div id="hot"></div>
+  <p id="hint" class="off" role="status">Drag to look around. Click things to open them.</p>
+  <button id="back" class="pill" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6l-6 6 6 6"/></svg><span>Back to desk</span></button>
+  <div class="corner"><button id="help" class="pill">Guide</button><button id="stickers" class="pill">Laptop stickers</button><button id="plain" class="pill">Quick read</button></div>
+</main>
+<div id="text" role="dialog" aria-label="Quick read" hidden></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js"}}</script>
+<script type="module" src="js/main.js" onerror="loadFail()"></script>
+</body>
+</html>

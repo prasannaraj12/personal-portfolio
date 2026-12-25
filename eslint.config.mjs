@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static 3D desk page, not part of the Next.js app.
+    "public/desk/**",
   ]),
 ]);
 
